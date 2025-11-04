@@ -1,70 +1,75 @@
-# Getting Started with Create React App
+# MQTT-Based IoT Data Pipeline
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This project demonstrates a compact IoT LAN system that transmits data across multiple layers. It leverages the MQTT protocol to establish real-time, two-way communication between an ESP32 microcontroller and a Raspberry Pi 5 over TCP/IP. The sensor data is then displayed on a React.js frontend through the HTTP protocol.
 
-## Available Scripts
+## Software Requirements
+#### 1. For Raspberry Pi 5
 
-In the project directory, you can run:
+Operating System: Linux-based OS (e.g., Raspberry Pi OS, Ubuntu Server)
 
-### `npm start`
+Go (Golang): For building the server that handles MQTT data and serves HTTP requests
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+SQLite: Lightweight database for storing sensor readings
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+MQTT Broker (optional if not using external): e.g., Mosquitto, for handling MQTT messaging between ESP32 and Pi
 
-### `npm test`
+Node.js & npm: Required to run React.js frontend and build scripts
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+HTTP Server / API Framework: Go’s built-in net/http or a lightweight framework like Gin
 
-### `npm run build`
+#### 2. For ESP32
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Arduino IDE or PlatformIO: To program ESP32
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+ESP32 Libraries:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+WiFi.h (for connecting to LAN/WiFi)
 
-### `npm run eject`
+PubSubClient.h (for MQTT communication)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Sensor-specific libraries (e.g., DHT, Ultrasonic)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+#### 3. For React.js Frontend
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Node.js & npm/yarn: To run the development server and manage packages
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+React.js: Frontend framework
 
-## Learn More
+Fetch API: For HTTP requests to the Go server
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+#### 4. Other Tools
 
-### Code Splitting
+VS Code: For coding ESP32, Go, and React.js
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Postman: To test HTTP APIs
 
-### Analyzing the Bundle Size
+Git: Version control
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Hardware Requirements
+- Esp32
+- Sensors: DHT22, Ultrasonic Distance Sensor.
+- Raspberry Pi5.
 
-### Making a Progressive Web App
+## Workflow
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+#### Raspberry Pi 5 (Linux-based):
+- Hosts both the server and API.
 
-### Advanced Configuration
+- A Golang-based server acts as a buffer, continuously retrieving MQTT data from the ESP32 and serving it to the React.js frontend.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+- SQLite is used for persistent storage of sensor data.
 
-### Deployment
+#### ESP32 Microcontroller:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+- Connected to distance, temperature, and humidity sensors.
 
-### `npm run build` fails to minify
+- Sensor readings are collected and sent to the database.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- A connected LED can be controlled remotely via the system.
+
+#### React.js Web Application
+
+- Connects to the Go server via HTTP to display sensor data and control device values.
+
+This setup enables seamless real-time monitoring and control of IoT devices within a LAN environment.
