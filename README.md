@@ -73,3 +73,18 @@ Git: Version control
 - Connects to the Go server via HTTP to display sensor data and control device values.
 
 This setup enables seamless real-time monitoring and control of IoT devices within a LAN environment.
+
+## Guidance for running this repository
+First you need to create the SQLite database, you can do that by executing the following command:
+<pre>
+  python data.py
+</pre>
+Before run the server make sure you run the code for esp32 using AruidnoIDE 
+<pre>
+  go run main.go #to run the go server
+</pre>
+
+Then for the Web Application.
+<pre>
+  npm start
+</pre>
